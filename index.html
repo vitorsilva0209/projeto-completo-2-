@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- CONFIGURAÇÕES BÁSICAS -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- FONTE DO TÍTULO (ESTILO GAMER) -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+
+<title>Aventura na Floresta</title>
+
+<style>
+/* RESET GERAL (REMOVE PADRÕES DO NAVEGADOR) */
+*{margin:0;padding:0;box-sizing:border-box;}
+
+/* CORPO DO SITE */
+body{
+    background:black;
+    color:white;
+    font-family:Arial;
+}
+
+
+/* TÍTULO DO SITE */
+.titulo{
+    font-family:'Orbitron', sans-serif;
+    color:#00cc77;
+}
+
+/* HEADER (PARTE DE CIMA) */
+.topo{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+}
+
+/* MENU DE BOTÕES */
+.menu{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap; /* ESSENCIAL: quebra linha */
+    justify-content:flex-end;
+}
+/* MENU DE BOTÕES */
+.menu button{
+    background:#009944;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+        flex: 1 1 auto;      /* FAZ OS BOTÕES SE AJUSTAREM */
+    min-width:120px;     /* TAMANHO MÍNIMO */
+    text-align:center;   /* CENTRALIZA TEXTO */
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+.menu button:hover{
+    background:#00ff88;
+    color:black;
+}
+
+/* HOME (TELA INICIAL) */
+#inicio{
+    text-align:center;
+}
+
+/* IMAGEM DO JOGO */
+.area-jogo{
+    width:80%;
+    height:70vh;
+    margin:20px auto;
+
+    background:url("fundo/imagemfundo.png") no-repeat center;
+    background-size:cover;
+
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+}
+
+/* BOTÃO JOGAR */
+.botao-jogar{
+    margin-bottom:50px;
+    padding:25px 60px;
+    font-size:20px;
+    background:#00ff88;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* CAIXAS DE CONTEÚDO */
+.secao{
+    display:none;
+    width:80%;
+    margin:30px auto;
+    background:#111;
+    padding:30px;
+    border-radius:10px;
+    line-height:1.6;
+}
+
+/* BOTÃO VOLTAR */
+.botao-voltar{
+    margin-top:20px;
+    padding:10px 20px;
+    background:#00ff88;
+    border:none;
+    cursor:pointer;
+}
+
+/* EFEITO BLUR */
+.bloqueado{
+    filter:blur(5px);
+}
+
+/* TEMA CLARO */
+.claro{
+    background:white;
+    color:black;
+}
+
+.claro .secao{
+    background:#eee;
+}
+/* PREÇO GRANDE */
+.preco{
+    text-align:center;
+    font-size:40px;
+    color:#00ff88;
+    font-weight:bold;
+    margin:20px 0;
+}
+
+/* BOTÃO COMPRAR */
+.btn-comprar{
+    padding:15px 40px;
+    font-size:18px;
+    background:#00ff88;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* CADASTRO LADO ESQUERDO */
+.cadastro{
+    width:250px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+/* INPUTS */
+.cadastro input{
+    padding:10px;
+    border-radius:8px;
+    border:none;
+}
+
+/* BOTÃO CADASTRO */
+.btn-cadastro{
+    padding:12px;
+    background:#00ff88;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* POSIÇÃO */
+#compra{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.cadastro{
+    align-self:flex-start; /* joga pra esquerda */
+}
+
+
+/* RESPONSIVO */
+
+/* TABLET */
+@media(max-width:768px){
+
+    .topo{
+        flex-direction:column; /* empilha */
+        gap:10px;
+    }
+
+    .fundo-jogo{
+        height:50vh;
+    }
+
+    .jogar{
+        font-size:16px;
+        padding:15px 40px;
+    }
+}
+
+/* CELULAR */
+@media(max-width:480px){
+
+    .topo{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .menu{
+        flex-direction:column; /* vira lista vertical */
+        width:100%;
+        align-items:center;
+    }
+
+    .menu button{
+        width:90%; /* ocupa largura */
+        max-width:300px;
+    }
+
+    h1{
+        text-align:center;
+        font-size:18px;
+    }
+
+    .area-jogo{
+        height:45vh;
+    }
+
+}
+
+
+</style>
+</head>
+
+<body>
+<!-- HEADER -->
+<header class="topo">
+    <h1 class="titulo">🌳 AVENTURA NA FLORESTA</h1>
+
+    <div class="menu">
+        <button onclick="abrirSecao('historia')">História</button>
+        <button onclick="abrirSecao('persona')">Persona</button>
+        <button onclick="abrirSecao('controles')">Controles</button>
+        <button onclick="abrirSecao('personagens')">Personagens</button>
+        <button onclick="abrirSecao('sobre')">Quem Sou eu </button>
+        <button onclick="abrirSecao('loja')">Comprar</button>
+        <button onclick="alternarTema()">Tema</button>
+    </div>
+</header>
+
+<!-- TELA INICIAL -->
+<div id="inicio">
+
+<div class="area-jogo">
+<button class="botao-jogar" onclick="iniciarJogo()">▶ JOGAR</button>
+</div>
+
+</div>
+
+<!-- HISTÓRIA -->
+<div id="historia" class="secao">
+<h2>História</h2>
+<p>
+Em uma floresta misteriosa, um cristal sagrado responsável pela vida foi roubado por um feiticeiro sombrio. 
+Sem ele, a natureza começou a enfraquecer e criaturas perigosas surgiram. 
+Você assume o papel de um aventureiro determinado que precisa atravessar esse ambiente hostil, 
+enfrentar inimigos e recuperar o cristal para restaurar o equilíbrio da floresta.
+</p>
+<button class="botao-voltar" onclick="voltarInicio()">Voltar</button>
+</div>
+
+<!-- PERSONA -->
+<div id="persona" class="secao">
+<h2>Persona</h2>
+<p>
+<p> Nome: Rafael Silva<br><br> 
+    Idade: 15 anos<br><br> 
+    Perfil:
+     Jogador casual que gosta de jogos de aventura e exploração.<br><br> 
+     Objetivo: Se divertir jogando algo simples, mas desafiador.<br><br> 
+     Dores: - Jogos muito difíceis ou complicados<br> - Falta de objetivos claros<br><br> 
+     Solução do site: O jogo foi desenvolvido para ser acessível, divertido e direto, 
+     com controles simples e uma história envolvente. </p>
+</p>
+<button class="botao-voltar" onclick="voltarInicio()">Voltar</button>
+</div>
+
+<!-- CONTROLES -->
+<div id="controles" class="secao">
+<h2>Controles</h2>
+<p>
+➡️  →: andar para direita <br>
+⬅️ ←: andar para esquerda <br>
+  espaço: pular <br>
+
+</p>
+<button class="botao-voltar" onclick="voltarInicio()">Voltar</button>
+</div>
+
+<!-- PERSONAGENS -->
+<div id="personagens" class="secao">
+<h2>Personagens</h2>
+<p>
+Herói: explorador curioso e corajoso.<br><br>
+Mago Sombrio: vilão que roubou o cristal.<br><br>
+Slimes: criaturas que atacam ao encostar no jogador.
+</p>
+<button class="botao-voltar" onclick="voltarInicio()">Voltar</button>
+</div>
+
+<!-- SOBRE -->
+<div id="sobre" class="secao">
+
+<p>
+<h2 style="color:#00ff88;">Sobre o Desenvolvedor</h2> 
+<p> <span style="color:#00ff88; font-weight:bold;"> O desenvolvedor: Vitor Matheus </span>
+     <br><br> Meu nome é Vitor Matheus, desenvolvi este site com o objetivo de apresentar um jogo com foco em aventura e exploração.
+      O projeto foi criado para demonstrar habilidades em desenvolvimento web, utilizando HTML, CSS e JavaScript, 
+      com interatividade e organização. Caso queira saber mais sobre o projeto, entre em contato:
+       <br><br> 📱 WhatsApp: (44) 99914-4443 </p>
+</p>
+<button class="botao-voltar" onclick="voltarInicio()">Voltar</button>
+</div>
+
+<!-- LOJA -->
+<div id="loja" class="secao">
+
+<h2 style="text-align:center;">💰 Compra</h2>
+
+<p class="preco">R$ 29,90</p>
+
+<div style="text-align:center;">
+    <button onclick="realizarCompra()" class="btn-comprar">Comprar</button>
+</div>
+
+<p id="resultado" style="text-align:center; margin-top:10px;"></p>
+
+<hr style="margin:30px 0;">
+
+<!-- CADASTRO -->
+<div class="cadastro">
+
+<h3>📋 Cadastro</h3>
+
+<input type="text" placeholder="Digite seu email">
+<input type="text" placeholder="Digite seu telefone">
+<input type="text" placeholder="Digite seu CPF">
+
+<button class="btn-cadastro">Cadastrar</button>
+
+</div>
+
+<button class="botao-voltar" onclick="voltarInicio()">Voltar</button>
+
+</div>
+
+
+
+<script>
+
+// Abre as seções do menu
+function abrirSecao(secao){
+    document.getElementById("inicio").style.display="none";
+    document.querySelectorAll('.secao').forEach(s=>s.style.display='none');
+    document.getElementById(secao).style.display="block";
+}
+
+// Volta para tela inicial
+function voltarInicio(){
+    document.getElementById("inicio").style.display="block";
+    document.querySelectorAll('.secao').forEach(s=>s.style.display='none');
+}
+
+// Abre o jogo
+function iniciarJogo(){
+    window.open("Jogo do projeto (1)/index.html", "_blank");
+}
+
+// Simula compra
+function realizarCompra(){
+    let valor = prompt("Quanto você possui?");
+    if(valor >= 29.90){
+        document.getElementById("resultado").innerText="Compra realizada com sucesso!";
+    }else{
+        document.getElementById("resultado").innerText="Saldo insuficiente!";
+    }
+}
+
+// Alterna tema
+function alternarTema(){
+    document.body.classList.toggle("claro");
+}
+
+// Executa ao carregar
+window.onload=function(){
+
+    alert("🚀 Jogo lançado!");
+
+    let nome = prompt("Digite seu nome:");
+    if(nome){
+        alert("Bem-vindo, " + nome);
+    }
+
+    let idade = prompt("Qual sua idade?");
+    if(idade < 12){
+        alert("Acesso parcial!");
+        document.getElementById("personagens").classList.add("bloqueado");
+    }else{
+        alert("Acesso completo!");
+    }
+}
+</script>
+
+</body>
+</html>
+
